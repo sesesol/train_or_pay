@@ -656,7 +656,7 @@ export const ThisWeekView: React.FC<ThisWeekViewProps> = ({
             </span>
           </div>
 
-          {/* Quick preset chips including 0 / Pausieren */}
+          {/* Quick preset chips including 0 / pause */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"

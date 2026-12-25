@@ -60,7 +60,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
   const [partialPayModalItem, setPartialPayModalItem] = useState<DebtItem | null>(null);
   const [partialPayInput, setPartialPayInput] = useState<string>('');
 
-  // Modals for Kassenabschluss & Direct Payment
+  // Modals for settlement & direct payment
   const [showKassenabschlussModal, setShowKassenabschlussModal] = useState<boolean>(false);
   const [isExecutingKassenabschluss, setIsExecutingKassenabschluss] = useState<boolean>(false);
 
@@ -80,7 +80,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
   // Active members
   const activeMembers = session.members.filter((m) => m.active);
 
-  // Compute live preview of Kassenabschluss for current week
+  // Compute live preview of the settlement for the current week
   const liveMemberInputs = activeMembers.map((m) => {
     const mLower = m.user.toLowerCase();
     const uData = allMembersCurrentWeek[mLower];
@@ -235,7 +235,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
     onSuccess(`Teilzahlung über ${formatEuro(partialCents)} verbucht. Rest: ${formatEuro(remainingItem.amountCents)}`);
   };
 
-  // Action: Execute Kassenabschluss on demand
+  // Action: Execute settlement on demand
   const handleExecuteKassenabschluss = async () => {
     if (!onRunKassenabschluss) return;
     setIsExecutingKassenabschluss(true);
@@ -324,7 +324,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
         </div>
       </div>
 
-      {/* QUICK ACTIONS BAR: Kassenabschluss & Direktzahlung */}
+      {/* QUICK ACTIONS BAR: settlement & direct payment */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           type="button"
@@ -371,7 +371,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
         </button>
       </div>
 
-      {/* Saldo-Verrechnung List (Section 8) */}
+      {/* Net balance list (Section 8) */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xs uppercase tracking-[0.2em] text-white/40 font-bold flex items-center gap-2">
@@ -575,7 +575,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
       </div>
 
       {/* ======================================================== */}
-      {/* MODAL 1: KASSENABSCHLUSS & LIVE-ABRECHNUNG */}
+      {/* MODAL 1: SETTLEMENT & LIVE CALCULATION */}
       {/* ======================================================== */}
       {showKassenabschlussModal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -697,7 +697,7 @@ export const DebtsView: React.FC<DebtsViewProps> = ({
       )}
 
       {/* ======================================================== */}
-      {/* MODAL 2: DIREKTZAHLUNG ERFASSEN (JEDERZEIT ZAHLEN) */}
+      {/* MODAL 2: RECORD DIRECT PAYMENT (PAY AT ANY TIME) */}
       {/* ======================================================== */}
       {showDirectPayModal && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
