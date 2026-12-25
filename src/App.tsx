@@ -368,7 +368,7 @@ export default function App() {
             | UserWeekData
             | undefined;
           // No goal set yet for this week -> spec 6.1/11: never defaults to a
-          // nonzero value, always 0 ("pausiert") until the member explicitly plans.
+          // nonzero value, always 0 (paused) until the member explicitly plans.
           membersMap[mLower] = mData || {
             goal: 0,
             checks: [],
@@ -838,7 +838,7 @@ export default function App() {
     }
   };
 
-  // Manual / Anytime Kassenabschluss (Abrechnung durchführen)
+  // Manual / anytime settlement (UI: "Kassenabschluss")
   const handleRunKassenabschluss = async (targetWeekKey?: string): Promise<WeekSettlement> => {
     if (!currentSession) throw new Error('Keine aktive Gruppe.');
     const code = currentSession.code;
@@ -912,7 +912,7 @@ export default function App() {
     return settlement;
   };
 
-  // Direct Payment / Anytime Settlement (Jederzeit direkt zahlen & ausgleichen)
+  // Direct payment / anytime balancing (pay and settle up directly at any time)
   const handleRecordDirectPayment = async (
     fromUser: string,
     toUser: string,

@@ -12,7 +12,7 @@ export function getBerlinParts(date: Date = new Date()): {
   hour: number;
   minute: number;
   second: number;
-  dayOfWeek: number; // 1 (Mo) - 7 (So)
+  dayOfWeek: number; // 1 (Mon) - 7 (Sun)
 } {
   const formatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Europe/Berlin',
@@ -33,7 +33,7 @@ export function getBerlinParts(date: Date = new Date()): {
   }
 
   const weekdayStr = map.weekday || '';
-  // Convert weekday to 1 (Mo) - 7 (So)
+  // Convert weekday to 1 (Mon) - 7 (Sun)
   const weekdayMap: Record<string, number> = {
     Mon: 1,
     Tue: 2,
@@ -258,7 +258,7 @@ export function isSameBerlinDay(d1: Date | string, d2: Date | string): boolean {
  */
 export function getDaysRemainingInWeek(date: Date = new Date()): number {
   const berlin = getBerlinParts(date);
-  return 8 - berlin.dayOfWeek; // Mo(1) -> 7, Di(2) -> 6, ..., So(7) -> 1
+  return 8 - berlin.dayOfWeek; // Mon(1) -> 7, Tue(2) -> 6, ..., Sun(7) -> 1
 }
 
 export function getGermanDayName(dayOfWeek: number): string {

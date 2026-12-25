@@ -221,7 +221,7 @@ export const HistoryStatsView: React.FC<HistoryStatsViewProps> = ({
         </div>
       </div>
 
-      {/* SECTION 7.4 RECHENBEISPIEL PROOF CARD */}
+      {/* SECTION 7.4 CALCULATION EXAMPLE PROOF CARD */}
       <div className="p-5 sm:p-6 bg-white/5 border border-white/10 rounded-3xl flex flex-col gap-3 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -389,7 +389,7 @@ export const HistoryStatsView: React.FC<HistoryStatsViewProps> = ({
         )}
       </div>
 
-      {/* Rechenbeispiel Verification Modal (Section 7.4) */}
+      {/* Calculation example verification modal (Section 7.4) */}
       {showRechenbeispielModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-[#0A0A0A] border border-white/20 rounded-3xl p-6 w-full max-w-md flex flex-col gap-4 text-white max-h-[90vh] overflow-y-auto shadow-2xl">
